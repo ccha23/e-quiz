@@ -1,4 +1,4 @@
-FROM alpine:3.23.4
+FROM alpine:3.24.4
 
 # Add tools
 RUN apk add --no-cache wget git curl bash patch zip unzip rsync php83-cli php83-phar php83-openssl php83-mbstring php83-ctype php83-tokenizer php83-fileinfo
@@ -42,6 +42,10 @@ COPY --chmod=755 bin/get_stack.sh /usr/local/sbin/
 RUN get_stack.sh
 {%- endif %}
 {%- endwith %}
+
+# Local + extra plugins (always installed; harmless for courses that don't enable them)
+COPY --chmod=755 bin/get_extra_plugins.sh /usr/local/sbin/
+RUN get_extra_plugins.sh
 
 # Fix issues
 COPY --chmod=755 bin/patch_moodle.sh /usr/local/sbin/
