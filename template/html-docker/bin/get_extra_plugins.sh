@@ -74,6 +74,20 @@ wget https://github.com/tuwien-llt/moodle-qtype_drawing/archive/refs/tags/v5.2.0
     -C "$PUB/question/type/drawing" --strip-components=1 \
 && rm /tmp/drawing.tgz
 
+# --- qtype_oumultiresponse (catalyst, PINNED to unmerged PR branch-tip SHA) ---
+# OU multiple response question type. The user requested the PR branch
+# 'mdl53-compat+codechecker-fixes' (fixes Moodle 5.2/5.3 — not yet merged).
+# We pin the exact branch-tip COMMIT SHA (immutable on GitHub) rather than the
+# mutable branch, so a fresh build is reproducible. If the PR merges, repin to
+# the release tag. Depends on qtype_multichoice (core).
+# branch: mdl53-compat+codechecker-fixes, tip = 6053cd893df8a60a81cf49f6dda779fdf8a8cd6e
+wget https://github.com/catalyst/moodle-qtype_oumultiresponse/archive/6053cd893df8a60a81cf49f6dda779fdf8a8cd6e.tar.gz \
+    -O /tmp/oumr.tgz \
+&& mkdir -p "$PUB/question/type/oumultiresponse" \
+&& tar -zxf /tmp/oumr.tgz \
+    -C "$PUB/question/type/oumultiresponse" --strip-components=1 \
+&& rm /tmp/oumr.tgz
+
 # --- aiprovider_openaicompatible (ADORSYS-GIS, main branch — no tags) ---
 rm -rf "$PUB/aiprovider/openaicompatible"
 git clone --depth 1 --branch main "https://github.com/ADORSYS-GIS/moodle-aiprovider_openaicompatible.git" "$PUB/aiprovider/openaicompatible"
