@@ -43,6 +43,26 @@ wget https://github.com/michael-milette/moodle-filter_filtercodes/archive/refs/t
     -C "$PUB/filter/filtercodes" --strip-components=1 \
 && rm /tmp/filtercodes.tgz
 
+# --- mod_choicegroup (ndunand, pinned stable tag 2026062400) ---
+# See https://github.com/ndunand/moodle-mod_choicegroup/tags
+wget https://github.com/ndunand/moodle-mod_choicegroup/archive/refs/tags/2026062400.tar.gz \
+    -O /tmp/choicegroup.tgz \
+&& mkdir -p "$PUB/mod/choicegroup" \
+&& tar -zxf /tmp/choicegroup.tgz \
+    -C "$PUB/mod/choicegroup" --strip-components=1 \
+&& rm /tmp/choicegroup.tgz
+
+# --- editor_marklar (bfh, pinned stable tag 1.0.6) ---
+# NOTE: Moodle stores editors under lib/editor/ (NOT editor/). Native editors
+# (tiny/textarea) live in $PUB/lib/editor/.
+# See https://github.com/bfh/moodle-editor_marklar/tags
+wget https://github.com/bfh/moodle-editor_marklar/archive/refs/tags/1.0.6.tar.gz \
+    -O /tmp/marklar.tgz \
+&& mkdir -p "$PUB/lib/editor/marklar" \
+&& tar -zxf /tmp/marklar.tgz \
+    -C "$PUB/lib/editor/marklar" --strip-components=1 \
+&& rm /tmp/marklar.tgz
+
 # --- aiprovider_openaicompatible (ADORSYS-GIS, main branch — no tags) ---
 rm -rf "$PUB/aiprovider/openaicompatible"
 git clone --depth 1 --branch main "https://github.com/ADORSYS-GIS/moodle-aiprovider_openaicompatible.git" "$PUB/aiprovider/openaicompatible"
