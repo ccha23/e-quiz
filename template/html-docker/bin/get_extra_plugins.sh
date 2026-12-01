@@ -63,6 +63,17 @@ wget https://github.com/bfh/moodle-editor_marklar/archive/refs/tags/1.0.6.tar.gz
     -C "$PUB/lib/editor/marklar" --strip-components=1 \
 && rm /tmp/marklar.tgz
 
+# --- qtype_drawing (tuwien-llt, pinned stable tag v5.2.0-r.3+tuwien) ---
+# Drawing-based question type (SVG canvas; needs GD ext — present in php:8.3.37-fpm-alpine).
+# Creates mdl_qtype_drawing + mdl_qtype_drawing_annotations. No core conflicts.
+# See https://github.com/tuwien-llt/moodle-qtype_drawing/tags
+wget https://github.com/tuwien-llt/moodle-qtype_drawing/archive/refs/tags/v5.2.0-r.3+tuwien.tar.gz \
+    -O /tmp/drawing.tgz \
+&& mkdir -p "$PUB/question/type/drawing" \
+&& tar -zxf /tmp/drawing.tgz \
+    -C "$PUB/question/type/drawing" --strip-components=1 \
+&& rm /tmp/drawing.tgz
+
 # --- aiprovider_openaicompatible (ADORSYS-GIS, main branch — no tags) ---
 rm -rf "$PUB/aiprovider/openaicompatible"
 git clone --depth 1 --branch main "https://github.com/ADORSYS-GIS/moodle-aiprovider_openaicompatible.git" "$PUB/aiprovider/openaicompatible"
