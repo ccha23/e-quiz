@@ -7,13 +7,30 @@ registry ?= {{ registry }}
 # project name used for docker-compose and the prefix for images built for equiz such as html, phpfpminit, and phpfpm.
 project ?= {{ namespace }}
 tag ?= latest
+# Pinned phpfpm image tags to re-tag/push after the build (see push.% below).
+# Extracted from the rendered values.yaml so it stays in sync with the config.
+pinned_tags ?= $(shell grep -A3 '^phpfpm:' values.yaml 2>/dev/null | grep -E 'tag:' | head -1 | sed -E 's/.*tag:[[:space:]]*"?([0-9][^"]*)"?.*/\1/')
 # e-quiz helm chart
 chart ?= ../chart
 
-# Build and push docker images for equiz
+# Build and push docker images for equiz.
+# Generic pattern: build+push any <name>-docker image as <project>_<name>:<tag>.
 push.%:
 	@cd $*-docker && \
 	make registry=$(registry) name=$(project)_$* tag=$(tag)
+
+# phpfpm specifically: the per-docker Makefile already builds AND pushes both
+# <project>_phpfpm:latest and <project>_phpfpminit:latest (init image — note the
+# name is "$(name)init" = "phpfpm"+"init" = "phpfpminit", no underscore). The only
+# reference it does NOT produce is the pinned <project>_phpfpm:<tag> that the chart
+# pulls when subcharts.phpfpm.image.tag is set (e.g. "8.3.37"), so re-tag + push it.
+# This explicit rule overrides the push.% pattern for the phpfpm target only.
+push.phpfpm:
+	@cd phpfpm-docker && \
+	make registry=$(registry) name=$(project)_phpfpm tag=$(tag)
+	$(foreach t,$(pinned_tags), \
+		docker tag $(registry)/$(project)_phpfpm:$(tag) $(registry)/$(project)_phpfpm:$(t) && \
+		docker push $(registry)/$(project)_phpfpm:$(t))
 
 push: push.html push.phpfpm
 
