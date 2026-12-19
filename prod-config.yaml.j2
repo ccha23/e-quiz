@@ -455,7 +455,7 @@ etc:
         error_page 403 =404 /error/index.php;
 
         location /dataroot/ {
-            # internal;
+            internal;
             alias /var/www/moodledata/; # ends with /
         }
 
@@ -466,7 +466,7 @@ etc:
 
         location /localcachedir/ {
             internal;
-            alias /var/www/moodledata/localdircache/; # ends with /
+            alias /var/www/moodledata/localcache/; # ends with /
         }
 
         location /tempdir/ {

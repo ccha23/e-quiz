@@ -125,7 +125,7 @@ nginx:
       subPath: nginx-site.conf
     - name: html
       mountPath: /var/www/html/
-    - name: html
+    - name: moodledata
       mountPath: /var/www/moodledata
   volumes:
     - name: etc 
